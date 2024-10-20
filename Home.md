@@ -1,4 +1,4 @@
-Hello all, this is first release
+Hello all, this is first release of Simulink <---> .NET communication over UDP. Made this as I found it useful for prototyping controllers in C#. We can improve on it if needed. Send my way a PR.
 
 Future improvements
 -------------------
