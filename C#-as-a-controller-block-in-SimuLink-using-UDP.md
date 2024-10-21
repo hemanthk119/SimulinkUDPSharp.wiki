@@ -18,7 +18,7 @@ The plant in the simulation looks like this. It is just a base with a bar attach
 
 The library, [SimulinkUDPSharp](https://nuget.org/packages/SimulinkUDPSharp) provides easy way to exchange information to and from SimuLink over those muxed UDP ports. Add to your project, then follow the below example.
 
-Start by creating a class SensorInformation.cs in the project, with the following contents.
+Start by creating a class `SensorInformation.cs` in the project, with the following contents.
 
 ```csharp
 public class SensorInformation : SimulinkSignalsBase
@@ -45,7 +45,7 @@ public class SensorInformation : SimulinkSignalsBase
 
 Details to note are the base class and the attribute. Attribute second parameter name must be same as the double property name, all indexes since 0 covered. This class is what signals we are receiving over the UDP port. This will be auto-populated and available. Number of signals needed vary according to the SimuLink project. 
 
-Add a class ActuatorInformation.cs with the following contents
+Add a class `ActuatorInformation.cs` with the following contents
 
 ```csharp
 public class ActuatorInfomation : SimulinkSignalsBase
@@ -66,9 +66,9 @@ public class ActuatorInfomation : SimulinkSignalsBase
 
 This class should be initialized and populated by code, so that other library classes can transmit it over UDP. 
 
-##### The loop
+#### The loop ∞
 
-The entry point to you program could contain the below lines of code
+The entry point to you program could contain the below lines of code. Only four classes from the library are  used to create the loop.
 
 ```csharp
 SimulinkUDPReader<SensorInformation> sensorUdpReader = new SimulinkUDPReader<SensorInformation>(25000, 12500);
@@ -149,11 +149,13 @@ public partial class MainWindow : Window
 
 ### Conclusions and Further Development
 
-The latency time between a UDP packet transfer and recieve from SimuLink and a running .NET process depends on the quality of network and how often you send out information. Usually the sensor packets are sampled before sending, hence now round trip depends on two things
+The latency time between a UDP packet transfer and receive from SimuLink and a running .NET process depends on the quality of network and how often you send out information. Usually the sensor packets are sampled before sending, hence now round trip depends on two things. 
 
 1) Network latency for UDP packets
-2) Processing time for the loop
+2) Processing time for the loop ∞
 
-Both of the are negligible due to availability high speed networks and processors.
+Both of them are negligible due to availability of high speed networks and processors.
 
-.... more to come
+Future developments can include adding more data types other than the SimuLink double signal, inspecting for areas of efficiency of API and maybe an API to measure the precise delay of external processing. Please create a PR and sent it my way if you have your own code that might expand this library.
+
+ 
